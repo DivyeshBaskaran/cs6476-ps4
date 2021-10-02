@@ -217,7 +217,7 @@ create the 4 level Laplacian pyramid for the first frame of DataSeq1
 images, side-by-side, large to small (3 Laplacian images and 1 Gaussian
 image), created from the first image of DataSeq1 as **ps4-2-b-1.png**
 
-# Warping by flow \[15 points\]
+# Warping by flow \[10 points\]
 
 The next task is is to create a warp function that uses flow vectors to
 try to revert the apparent motion. This is going to be somewhat tricky.
