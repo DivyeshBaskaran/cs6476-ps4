@@ -217,7 +217,7 @@ create the 4 level Laplacian pyramid for the first frame of DataSeq1
 images, side-by-side, large to small (3 Laplacian images and 1 Gaussian
 image), created from the first image of DataSeq1 as **ps4-2-b-1.png**
 
-# Warping by flow \[10 points\]
+# Warping by flow \[20 points\]
 
 The next task is is to create a warp function that uses flow vectors to
 try to revert the apparent motion. This is going to be somewhat tricky.
@@ -348,7 +348,7 @@ create a smoother sequence of frames.\
 - Input: **mc02.png** (I_1) and **mc03.png** (I_2). Output:
 **ps4-5-b-2.png**\
 
-# Challenge Problem - \[10 Points\]
+# Challenge Problem (Extra Credit) - \[10 Points\]
 
 ![image](Figures/6_challenge.png)
 
@@ -384,7 +384,6 @@ the
 [sklearn.DecisionTreeClassifier()](https://scikit-learn.org/stable/modules/generated/sklearn.tree.DecisionTreeClassifier.html)
 from Scikit-Learn, but don't spend too much time on this. This is not a
 machine learning question!\
-**Code \[5 points\]:**
 
 \- DATA:
 
@@ -403,10 +402,5 @@ machine learning question!\
 \- FUNCTION: classify_video(video_data) -\> int\
 **Report (5 points):**
 
--Discussion Question: Optical flow is only one approach to activity
-recognition and classification. Many modern methods do not require
-optical flow at all, but simply learn to classify actions directly from
-the pixels. Can you think of a situation in which calculating the
-optical flow would be a vital part of action classification? What about
-a situation in which optical flow might be unhelpful in action
-classification?
+- Output: For every video, provide the class and confidence  (if the method gives it), and explain in depth what you did to attempt this problem. 
+-Discussion Question: Optical flow is only one approach to activity recognition and classification. Many modern methods do not require optical flow at all, but simply learn to classify actions directly from the pixels. Can you think of a situation in which calculating the optical flow would be a vital part of action classification? What about a situation in which optical flow might be unhelpful in action classification? 

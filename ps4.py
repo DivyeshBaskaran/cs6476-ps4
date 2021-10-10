@@ -1,7 +1,8 @@
 """Problem Set 4: Motion Detection"""
 
-import numpy as np
 import cv2
+import numpy as np
+
 
 # Utility function
 def normalize_and_scale(image_in, scale_range=(0, 255)):
@@ -269,5 +270,18 @@ def hierarchical_lk(img_a, img_b, levels, k_size, k_type, sigma, interpolation,
             V (numpy.array): raw displacement (in pixels) along Y-axis,
                              same size and type as U.
     """
+
+    raise NotImplementedError
+
+def classify_video(images):
+  """Classifies a set of frames as either
+    - int(1) == "Running"
+    - int(2) == "Walking"
+    - int(3) == "Clapping"
+  Args:
+      images list(numpy.array): greyscale floating-point frames of a video
+  Returns:
+      int:  Class of video
+  """
 
     raise NotImplementedError

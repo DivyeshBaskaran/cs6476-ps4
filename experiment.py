@@ -1,7 +1,8 @@
 """Problem Set 4: Motion Detection"""
 
-import cv2
 import os
+
+import cv2
 import numpy as np
 
 import ps4
@@ -10,8 +11,43 @@ import ps4
 input_dir = "input_images"
 output_dir = "./"
 
-
 # Utility code
+
+
+def read_video(video_file, show=False):
+    """Reads a video file and outputs a list of consecuative frames
+  Args:
+      image (string): Video file path
+      show (bool):    Visualize the input video. WARNING doesn't work in
+                      notebooks
+  Returns:
+      list(numpy.ndarray): list of frames
+  """
+    frames = []
+    cap = cv2.VideoCapture(video_file)
+    while (cap.isOpened()):
+        ret, frame = cap.read()
+        if not ret:
+            break
+        frames.append(frame)
+
+        # Opens a new window and displays the input
+        if show:
+            cv2.imshow("input", frame)
+            # Frames are read by intervals of 1 millisecond. The
+            # programs breaks out of the while loop when the
+            # user presses the 'q' key
+            if cv2.waitKey(1) & 0xFF == ord('q'):
+                break
+
+    # The following frees up resources and
+    # closes all windows
+    cap.release()
+    if show:
+        cv2.destroyAllWindows()
+    return frames
+
+
 def quiver(u, v, scale, stride, color=(0, 255, 0)):
 
     img_out = np.zeros((v.shape[0], u.shape[1], 3), dtype=np.uint8)
@@ -20,14 +56,17 @@ def quiver(u, v, scale, stride, color=(0, 255, 0)):
 
         for x in range(0, u.shape[1], stride):
 
-            cv2.line(img_out, (x, y), (x + int(u[y, x] * scale),
-                                       y + int(v[y, x] * scale)), color, 1)
-            cv2.circle(img_out, (x + int(u[y, x] * scale),
-                                 y + int(v[y, x] * scale)), 1, color, 1)
+            cv2.line(img_out, (x, y),
+                     (x + int(u[y, x] * scale), y + int(v[y, x] * scale)),
+                     color, 1)
+            cv2.circle(img_out,
+                       (x + int(u[y, x] * scale), y + int(v[y, x] * scale)), 1,
+                       color, 1)
     return img_out
 
 
 # Functions you need to complete:
+
 
 def scale_u_and_v(u, v, level, pyr):
     """Scales up U and V arrays to match the image dimensions assigned 
@@ -74,12 +113,12 @@ def scale_u_and_v(u, v, level, pyr):
 
 def part_1a():
 
-    shift_0 = cv2.imread(os.path.join(input_dir, 'TestSeq',
-                                      'Shift0.png'), 0) / 255.
-    shift_r2 = cv2.imread(os.path.join(input_dir, 'TestSeq', 
-                                       'ShiftR2.png'), 0) / 255.
-    shift_r5_u5 = cv2.imread(os.path.join(input_dir, 'TestSeq', 
-                                          'ShiftR5U5.png'), 0) / 255.
+    shift_0 = cv2.imread(os.path.join(input_dir, 'TestSeq', 'Shift0.png'),
+                         0) / 255.
+    shift_r2 = cv2.imread(os.path.join(input_dir, 'TestSeq', 'ShiftR2.png'),
+                          0) / 255.
+    shift_r5_u5 = cv2.imread(
+        os.path.join(input_dir, 'TestSeq', 'ShiftR5U5.png'), 0) / 255.
 
     # Optional: smooth the images if LK doesn't work well on raw images
     k_size = 0  # TODO: Select a kernel size
@@ -94,9 +133,9 @@ def part_1a():
     # Now let's try with ShiftR5U5. You may want to try smoothing the
     # input images first.
 
-    k_size = 0 # TODO: Select a kernel size
+    k_size = 0  # TODO: Select a kernel size
     k_type = ""  # TODO: Select a kernel type
-    sigma = 0 # TODO: Select a sigma value if you are using a gaussian kernel
+    sigma = 0  # TODO: Select a sigma value if you are using a gaussian kernel
     u, v = ps4.optic_flow_lk(shift_0, shift_r5_u5, k_size, k_type, sigma)
 
     # Flow image
@@ -125,22 +164,22 @@ def part_1b():
     Returns:
         None
     """
-    shift_0 = cv2.imread(os.path.join(input_dir, 'TestSeq',
-                                      'Shift0.png'), 0) / 255.
-    shift_r10 = cv2.imread(os.path.join(input_dir, 'TestSeq',
-                                        'ShiftR10.png'), 0) / 255.
-    shift_r20 = cv2.imread(os.path.join(input_dir, 'TestSeq',
-                                        'ShiftR20.png'), 0) / 255.
-    shift_r40 = cv2.imread(os.path.join(input_dir, 'TestSeq',
-                                        'ShiftR40.png'), 0) / 255.
+    shift_0 = cv2.imread(os.path.join(input_dir, 'TestSeq', 'Shift0.png'),
+                         0) / 255.
+    shift_r10 = cv2.imread(os.path.join(input_dir, 'TestSeq', 'ShiftR10.png'),
+                           0) / 255.
+    shift_r20 = cv2.imread(os.path.join(input_dir, 'TestSeq', 'ShiftR20.png'),
+                           0) / 255.
+    shift_r40 = cv2.imread(os.path.join(input_dir, 'TestSeq', 'ShiftR40.png'),
+                           0) / 255.
 
     raise NotImplementedError
 
 
 def part_2():
 
-    yos_img_01 = cv2.imread(os.path.join(input_dir, 'DataSeq1',
-                                         'yos_img_01.jpg'), 0) / 255.
+    yos_img_01 = cv2.imread(
+        os.path.join(input_dir, 'DataSeq1', 'yos_img_01.jpg'), 0) / 255.
 
     # 2a
     levels = 4
@@ -168,12 +207,11 @@ def part_3a_1():
     yos_img_02_g_pyr = ps4.gaussian_pyramid(yos_img_02, levels)
 
     level_id = 0  # TODO: Select the level number (or id) you wish to use
-    k_size = 0 # TODO: Select a kernel size
+    k_size = 0  # TODO: Select a kernel size
     k_type = ""  # TODO: Select a kernel type
     sigma = 0  # TODO: Select a sigma value if you are using a gaussian kernel
     u, v = ps4.optic_flow_lk(yos_img_01_g_pyr[level_id],
-                             yos_img_02_g_pyr[level_id],
-                             k_size, k_type, sigma)
+                             yos_img_02_g_pyr[level_id], k_size, k_type, sigma)
 
     u, v = scale_u_and_v(u, v, level_id, yos_img_02_g_pyr)
 
@@ -196,13 +234,12 @@ def part_3a_2():
     yos_img_02_g_pyr = ps4.gaussian_pyramid(yos_img_02, levels)
     yos_img_03_g_pyr = ps4.gaussian_pyramid(yos_img_03, levels)
 
-    level_id = 1 # TODO: Select the level number (or id) you wish to use
-    k_size = 0 # TODO: Select a kernel size
+    level_id = 1  # TODO: Select the level number (or id) you wish to use
+    k_size = 0  # TODO: Select a kernel size
     k_type = ""  # TODO: Select a kernel type
-    sigma = 0 # TODO: Select a sigma value if you are using a gaussian kernel
+    sigma = 0  # TODO: Select a sigma value if you are using a gaussian kernel
     u, v = ps4.optic_flow_lk(yos_img_02_g_pyr[level_id],
-                             yos_img_03_g_pyr[level_id],
-                             k_size, k_type, sigma)
+                             yos_img_03_g_pyr[level_id], k_size, k_type, sigma)
 
     u, v = scale_u_and_v(u, v, level_id, yos_img_03_g_pyr)
 
@@ -216,14 +253,14 @@ def part_3a_2():
 
 
 def part_4a():
-    shift_0 = cv2.imread(os.path.join(input_dir, 'TestSeq',
-                                      'Shift0.png'), 0) / 255.
-    shift_r10 = cv2.imread(os.path.join(input_dir, 'TestSeq',
-                                        'ShiftR10.png'), 0) / 255.
-    shift_r20 = cv2.imread(os.path.join(input_dir, 'TestSeq',
-                                        'ShiftR20.png'), 0) / 255.
-    shift_r40 = cv2.imread(os.path.join(input_dir, 'TestSeq',
-                                        'ShiftR40.png'), 0) / 255.
+    shift_0 = cv2.imread(os.path.join(input_dir, 'TestSeq', 'Shift0.png'),
+                         0) / 255.
+    shift_r10 = cv2.imread(os.path.join(input_dir, 'TestSeq', 'ShiftR10.png'),
+                           0) / 255.
+    shift_r20 = cv2.imread(os.path.join(input_dir, 'TestSeq', 'ShiftR20.png'),
+                           0) / 255.
+    shift_r40 = cv2.imread(os.path.join(input_dir, 'TestSeq', 'ShiftR40.png'),
+                           0) / 255.
 
     levels = 1  # TODO: Define the number of levels
     k_size = 0  # TODO: Select a kernel size
@@ -253,10 +290,10 @@ def part_4a():
 
 
 def part_4b():
-    urban_img_01 = cv2.imread(
-        os.path.join(input_dir, 'Urban2', 'urban01.png'), 0) / 255.
-    urban_img_02 = cv2.imread(
-        os.path.join(input_dir, 'Urban2', 'urban02.png'), 0) / 255.
+    urban_img_01 = cv2.imread(os.path.join(input_dir, 'Urban2', 'urban01.png'),
+                              0) / 255.
+    urban_img_02 = cv2.imread(os.path.join(input_dir, 'Urban2', 'urban02.png'),
+                              0) / 255.
 
     levels = 1  # TODO: Define the number of levels
     k_size = 0  # TODO: Select a kernel size
