@@ -400,7 +400,7 @@ machine learning question!\
 -   person10_handclapping_d4_uncomp.avi
 
 \- FUNCTION: classify_video(video_data) -\> int\
-**Report (5 points):**
+**Report (20 points):**
 
 - Output: For every video, provide the class and confidence  (if the method gives it), and explain in depth what you did to attempt this problem. 
--Discussion Question: Optical flow is only one approach to activity recognition and classification. Many modern methods do not require optical flow at all, but simply learn to classify actions directly from the pixels. Can you think of a situation in which calculating the optical flow would be a vital part of action classification? What about a situation in which optical flow might be unhelpful in action classification? 
+- Discussion Question: Optical flow is only one approach to activity recognition and classification. Many modern methods do not require optical flow at all, but simply learn to classify actions directly from the pixels. Can you think of a situation in which calculating the optical flow would be a vital part of action classification? What about a situation in which optical flow might be unhelpful in action classification? 
