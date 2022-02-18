@@ -92,9 +92,9 @@ PS4_report, and the other for the code - **PS4_code**.
     submit again.\" when you exceed those 10 submissions. You'll also
     receive a message \"You can submit 8 times in the next 53.0 mins\"
     with each submission so that you may keep track of your submissions.
-
 -   If you wish to modify the autograder functions, create a copy of
     those functions and DO NOT mess with the original function call.
+-   Local test cases provided maybe easier than the hidden test cases on Gradescope. Final score will be based on these hidden cases. 
 
 **YOU MUST SUBMIT your report and code separately, i.e., two submissions
 for the code and the report, respectively. Only your last submission
