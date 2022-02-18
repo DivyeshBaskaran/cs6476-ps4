@@ -31,7 +31,7 @@ will learn from modules 6A-6B: Optic Flow.
 
 ## Problem Overview
 
-### Methods to be used 
+### Methods to be used
 
 In this assignment you will be implementing the Lucas-Kanade method to
 compute dense flow fields. Unlike previous problem sets, you will be
@@ -53,9 +53,9 @@ function calls.\
 should be relative to the submission directory. Any submissions with
 absolute paths are in danger of receiving a penalty!**
 
-# Instructions 
+# Instructions
 
-## Programming Instructions 
+## Programming Instructions
 
 Your main programming task is to complete the api described in the file
 **ps4.py**. The driver program **experiment.py** helps to illustrate the
@@ -72,7 +72,7 @@ small number of written responses necessary to answer some of the
 questions (as indicated). For a guide as to how to showcase your
 results, please refer to the latex template for PS4.
 
-## How to Submit 
+## How to Submit
 
 Two assignments have been created on Gradescope: one for the report -
 PS4_report, and the other for the code - **PS4_code**.
@@ -84,6 +84,8 @@ PS4_report, and the other for the code - **PS4_code**.
     upload zipped folders or any sub-folders, please upload each file
     individually. Drag and drop all files into Gradescope.
 
+### Files to submit: ps4.py and experiment.py
+
 ### Notes
 
 -   You can only submit to the autograder **10** times in an hour.
@@ -94,7 +96,7 @@ PS4_report, and the other for the code - **PS4_code**.
     with each submission so that you may keep track of your submissions.
 -   If you wish to modify the autograder functions, create a copy of
     those functions and DO NOT mess with the original function call.
--   Local test cases provided maybe easier than the hidden test cases on Gradescope. Final score will be based on these hidden cases. 
+-   Local test cases provided maybe easier than the hidden test cases on Gradescope. Final score will be based on these hidden cases.
 
 **YOU MUST SUBMIT your report and code separately, i.e., two submissions
 for the code and the report, respectively. Only your last submission
@@ -125,7 +127,7 @@ equation above. Treat each sum as a component in a 2x2 matrix, and what
 it means when inverting that matrix. This will be very helpful in order
 to optimize your code.
 
-## 
+##
 
 Write a function *optic_flow_lk()* to perform the optic flow estimation.
 Essentially, you solve the equation above for each pixel, producing two
@@ -153,7 +155,7 @@ right direction.\
 
 -   optic_flow_lk()
 
-## 
+##
 
 Now try the code comparing the base image Shift0 with the remaining
 images of ShiftR10, ShiftR20, and ShiftR40, respectively. Remember LK
@@ -174,7 +176,7 @@ Code](https://s3.amazonaws.com/content.udacity-data.com/courses/ud810/readings/B
 Here you will also find convolution to help you optimize your code to
 interpolate the missing pixels.
 
-## 
+##
 
 Write a function to implement REDUCE, and one that uses it to create a
 Gaussian pyramid. Use this to produce a pyramid of 4 levels (0-3),
@@ -197,7 +199,7 @@ up the Gaussian pyramid, side-by-side, large to small as
 
 ![image](Figures/2_combined.png)
 
-## 
+##
 
 Although the Lucas-Kanade method does not use the Laplacian Pyramid, you
 do need to expand the warped coarser levels (more on this in a minute).
@@ -236,9 +238,9 @@ rows, columns.\
 Implementation hints: - The NumPy function meshgrid() might be helpful
 in creating a matrix of coordinate values, e.g.:
 
-        A = np.zeros((4, 3)) 
-        M, N = A.shape 
-        X, Y = np.meshgrid(range(N), range(M)) 
+        A = np.zeros((4, 3))
+        M, N = A.shape
+        X, Y = np.meshgrid(range(N), range(M))
 
 This produces X and Y such that (X(x,y),Y(x,y))=(x,y). Try printing X
 and Y to verify this. Now you can add displacements matrices (U,V)
@@ -247,7 +249,7 @@ Also, OpenCV has a handy remap() function that can be used to map image
 values from one location to another. You simply need to provide the
 image, an X map, a Y map and an interpolation method.
 
-## 
+##
 
 Apply your single-level LK code to the DataSeq1 sequence (from 1 to 2
 and 2 to 3). Because LK only works for small displacements, find a
@@ -279,7 +281,7 @@ to record the movement values accurately. Implement the Hierarchical
 Lucas-Kanade method to overcome this limitation. Complete this code in
 the hierarchical_lk() function.\
 
-## 
+##
 
 Compare this method with the single-level LK. Use the base image labeled
 as Shift0.png and find the motion that the center block presents in the
@@ -290,7 +292,7 @@ to get better results with this method.
 
 -   hierarchical_lk()
 
-## 
+##
 
 Use the Urban2 images to calculate the optic flow between two images.
 Warp the second image like you did in part 3. Show the flow image and
@@ -315,7 +317,7 @@ which will contain a pixel value for the motion vector in question:
 I_t(x_0+t*u_0) = (1-t)I_0(x_0) + t*I_1(x_0+u_0)
 I_t(x_0) = I_0(x_0 - t*u_0)
 
-## 
+##
 
 You will test this method using two simple images:\
 
@@ -331,7 +333,7 @@ I_1.\
 **Report:** - Input: **Shift0.png** (I_0) and **ShiftR10.png**
 (I_1). Output: **ps4-5-a-1.png**
 
-## 
+##
 
 The next step is to try this method with real images. For this section,
 use the files in MiniCooper, insert 4 new images (similar to part a) for
@@ -402,5 +404,5 @@ machine learning question!\
 \- FUNCTION: classify_video(video_data) -\> int\
 **Report (20 points):**
 
-- Output: For every video, provide the class and confidence  (if the method gives it), and explain in depth what you did to attempt this problem. 
-- Discussion Question: Optical flow is only one approach to activity recognition and classification. Many modern methods do not require optical flow at all, but simply learn to classify actions directly from the pixels. Can you think of a situation in which calculating the optical flow would be a vital part of action classification? What about a situation in which optical flow might be unhelpful in action classification? 
+- Output: For every video, provide the class and confidence  (if the method gives it), and explain in depth what you did to attempt this problem.
+- Discussion Question: Optical flow is only one approach to activity recognition and classification. Many modern methods do not require optical flow at all, but simply learn to classify actions directly from the pixels. Can you think of a situation in which calculating the optical flow would be a vital part of action classification? What about a situation in which optical flow might be unhelpful in action classification?
