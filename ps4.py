@@ -5,6 +5,39 @@ import numpy as np
 
 
 # Utility function
+def read_video(video_file, show=False):
+    """Reads a video file and outputs a list of consecuative frames
+  Args:
+      image (string): Video file path
+      show (bool):    Visualize the input video. WARNING doesn't work in
+                      notebooks
+  Returns:
+      list(numpy.ndarray): list of frames
+  """
+    frames = []
+    cap = cv2.VideoCapture(video_file)
+    while (cap.isOpened()):
+        ret, frame = cap.read()
+        if not ret:
+            break
+        frames.append(frame)
+
+        # Opens a new window and displays the input
+        if show:
+            cv2.imshow("input", frame)
+            # Frames are read by intervals of 1 millisecond. The
+            # programs breaks out of the while loop when the
+            # user presses the 'q' key
+            if cv2.waitKey(1) & 0xFF == ord('q'):
+                break
+
+    # The following frees up resources and
+    # closes all windows
+    cap.release()
+    if show:
+        cv2.destroyAllWindows()
+    return frames
+    
 def normalize_and_scale(image_in, scale_range=(0, 255)):
     """Normalizes and scales an image to a given range [0, 255].
 
