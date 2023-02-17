@@ -185,7 +185,7 @@ def part_3a_1():
 
     diff_yos_img_01_02 = yos_img_01 - yos_img_02_warped
     cv2.imwrite(os.path.join(output_dir, "ps4-3-a-1.png"),
-                ps4.normalize_and_scale(diff_yos_img))
+                ps4.normalize_and_scale(diff_yos_img_01_02))
 
 
 def part_3a_2():
