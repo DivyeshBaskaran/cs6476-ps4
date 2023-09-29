@@ -307,14 +307,14 @@ def hierarchical_lk(img_a, img_b, levels, k_size, k_type, sigma, interpolation,
     raise NotImplementedError
 
 def classify_video(images):
-  """Classifies a set of frames as either
-    - int(1) == "Running"
-    - int(2) == "Walking"
-    - int(3) == "Clapping"
-  Args:
-      images list(numpy.array): greyscale floating-point frames of a video
-  Returns:
-      int:  Class of video
-  """
+    """Classifies a set of frames as either
+        - int(1) == "Running"
+        - int(2) == "Walking"
+        - int(3) == "Clapping"
+    Args:
+        images list(numpy.array): greyscale floating-point frames of a video
+    Returns:
+        int:  Class of video
+    """
 
     raise NotImplementedError
