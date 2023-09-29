@@ -174,7 +174,7 @@ Here is the original paper that defines the REDUCE and EXPAND operators:
 Compact Image
 Code](https://s3.amazonaws.com/content.udacity-data.com/courses/ud810/readings/Burt-Adelson1983Laplacian-Pyramid.pdf).
 Here you will also find convolution to help you optimize your code to
-interpolate the missing pixels.
+interpolate the missing pixels. Use this paper as a reference, but follow the lecture content for your implementation.
 
 ##
 
@@ -274,6 +274,12 @@ the single-level LK this may not be the case. Here is a sample output:\
 
 -   warp(image, U, V, interpolation, border_mode)
 
+**Report:**
+
+-   Input: **yos_img_01.jpg** and **yos_img_02.jpg**. Output: **ps4-3-a-1.png**
+-   Input: **yos_img_02.jpg** and **yos_img_03.jpg**. Output: **ps4-3-a-2.png**
+
+
 # Optical Flow with LARGE shifts \[25 Points\]
 
 You may notice that for larger shifts, the Lucas-Kanade by itself fails
@@ -330,6 +336,9 @@ from these six images. Create an image that contains all the images in
 the sequence. Organize them in 2 rows and 3 columns. The first row will
 show I_0, I_0.2, I_0.4 and the second one I_0.6, I_0.8,
 I_1.\
+
+The output should be created using a grayscale image. [GIF Maker](https://ezgif.com/maker) can be used to visualize the output (it is only for visualization purposes).\
+
 **Report:** - Input: **Shift0.png** (I_0) and **ShiftR10.png**
 (I_1). Output: **ps4-5-a-1.png**
 
@@ -344,6 +353,9 @@ etc.\
 Notice this method produces a great amount of artifacts in the resulting
 images. Use what you have learned so far to reduce them in order to
 create a smoother sequence of frames.\
+
+The output should be a grayscale image.\
+
 **Report:**\
 - Input: **mc01.png** (I_0) and **mc02.png** (I_1). Output:
 **ps4-5-b-1.png**\
@@ -387,7 +399,9 @@ the
 from Scikit-Learn, but don't spend too much time on this. This is not a
 machine learning question!\
 
-\- DATA:
+Note: Apple computers might face an issue running cv2.VideoCapture(video_file). It might not work with .avi file, the solution is to transcode them to .m4v files and then proceed.\
+
+\- Data:
 
 -   person01_running_d2_uncomp.avi
 
@@ -401,7 +415,7 @@ machine learning question!\
 
 -   person10_handclapping_d4_uncomp.avi
 
-\- FUNCTION: classify_video(video_data) -\> int\
+\- Code: classify_video(video_data) -\> int\
 **Report (20 points):**
 
 - Output: For every video, provide the class and confidence  (if the method gives it), and explain in depth what you did to attempt this problem.
