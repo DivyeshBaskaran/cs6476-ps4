@@ -366,7 +366,7 @@ The output should be a grayscale image.\
 
 # Challenge Problem (Extra Credit) - \[10 Points\]
 
-Note: this problem is extra credit for the CS 4476 undergraduate section, but required for the graduate CS 6476 section.
+Note: this problem is extra credit for both the CS 4476 undergraduate section and the graduate CS 6476 section.
 
 ![image](Figures/6_challenge.png)
 
