@@ -309,6 +309,8 @@ difference image should have almost no visible edges.\
 
 # Frame Interpolation \[10 Points\]
 
+Note: this problem is extra credit for the CS 4476 undergraduate section, but required for the graduate CS 6476 section.
+
 Optic flow can be used in Frame Interpolation (See Szelinski 2010
 Section 8.5.1). With Optic Flow principles, we are able to (or at least
 attempt to) create missing frames. Given that new images are created,
@@ -363,6 +365,8 @@ The output should be a grayscale image.\
 **ps4-5-b-2.png**\
 
 # Challenge Problem (Extra Credit) - \[10 Points\]
+
+Note: this problem is extra credit for the CS 4476 undergraduate section, but required for the graduate CS 6476 section.
 
 ![image](Figures/6_challenge.png)
 
