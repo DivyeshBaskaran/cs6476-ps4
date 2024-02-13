@@ -174,7 +174,8 @@ def gaussian_pyramid(image, levels):
     image. All other levels contain a reduced version of the previous
     level.
 
-    All images in the pyramid should floating-point with values in
+    All images in the pyramid should floating-point with values in 
+    [0.0, 1.0].
 
     Args:
         image (numpy.array): grayscale floating-point image, values
