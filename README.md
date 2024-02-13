@@ -110,7 +110,7 @@ to create gradient images and implement the Lucas and Kanade optic flow
 algorithm. Compute the gradients I_x and I_y using the Sobel
 operator (see cv2.Sobel). Set the scale parameter to one eighth, ksize
 to 3 and use the default border type.\
-Recall that the this method solves the following:\
+Recall that the this method solves the following:
 
 ![image](Figures/1_equation.png)
 
@@ -139,7 +139,7 @@ this function is provided in the utility code section of experiment.py.\
 For a pair of images that have a static background and a block that
 presents a movement of 2 pixels to the right at the center, the ideal
 result would be vector of zero-magnitude in the background and vectors
-of magnitude = 2 in the center area:\
+of magnitude = 2 in the center area:
 
 ![image](Figures/1_flow.png)
 
@@ -187,7 +187,7 @@ image that looks like the example below. Normalize each subimage to \[0,
 normalize_and_scale(\...).\
 **Code:**
 
--   reduce_x(image)
+-   reduce_image(image)
 
 -   gaussian_pyramid(image, levels)
 
@@ -266,7 +266,7 @@ of the pyramid. In the next section you'll do the hierarchy.\
 Once you have warped these images, you will subtract it from the
 original. After normalizing and scaling the resulting array, ideal
 results should be gray image with no visible edges. However with just
-the single-level LK this may not be the case. Here is a sample output:\
+the single-level LK this may not be the case. Here is a sample output:
 
 ![image](Figures/3_sample.png)
 
@@ -285,7 +285,7 @@ the single-level LK this may not be the case. Here is a sample output:\
 You may notice that for larger shifts, the Lucas-Kanade by itself fails
 to record the movement values accurately. Implement the Hierarchical
 Lucas-Kanade method to overcome this limitation. Complete this code in
-the hierarchical_lk() function.\
+the hierarchical_lk() function.
 
 ##
 
@@ -309,7 +309,7 @@ difference image should have almost no visible edges.\
 
 # Frame Interpolation \[10 Points\]
 
-Note: this problem is extra credit for the CS 4476 undergraduate section, but required for the graduate CS 6476 section.
+<!-- Note: this problem is extra credit for the CS 4476 undergraduate section, but required for the graduate CS 6476 section. -->
 
 Optic flow can be used in Frame Interpolation (See Szelinski 2010
 Section 8.5.1). With Optic Flow principles, we are able to (or at least
@@ -319,7 +319,7 @@ Consider two frames I_0 and I_1, if the same motion estimate u_0
 is obtained at location x_0 in image I_0 and is also obtained at
 location x_0 + u_0 in image I_1, the flow vectors are said to be
 consistent. You will assume the initial flow is the same as the
-resulting flow. We can generate a third image I_t where t \in (0, 1)
+resulting flow. We can generate a third image I_t where t in (0, 1)
 which will contain a pixel value for the motion vector in question:
 
 I_t(x_0+t*u_0) = (1-t)I_0(x_0) + t*I_1(x_0+u_0)
@@ -327,7 +327,7 @@ I_t(x_0) = I_0(x_0 - t*u_0)
 
 ##
 
-You will test this method using two simple images:\
+You will test this method using two simple images:
 
 ![image](Figures/4_sample.png)
 
@@ -337,9 +337,9 @@ I_0.4, I_0.6, I_0.8, I_1 . Verify your results creating a GIF
 from these six images. Create an image that contains all the images in
 the sequence. Organize them in 2 rows and 3 columns. The first row will
 show I_0, I_0.2, I_0.4 and the second one I_0.6, I_0.8,
-I_1.\
+I_1.
 
-The output should be created using a grayscale image. [GIF Maker](https://ezgif.com/maker) can be used to visualize the output (it is only for visualization purposes).\
+The output should be created using a grayscale image. [GIF Maker](https://ezgif.com/maker) can be used to visualize the output (it is only for visualization purposes).
 
 **Report:** - Input: **Shift0.png** (I_0) and **ShiftR10.png**
 (I_1). Output: **ps4-5-a-1.png**
@@ -354,19 +354,19 @@ Include all images organized using the same layout as before (2 rows and
 etc.\
 Notice this method produces a great amount of artifacts in the resulting
 images. Use what you have learned so far to reduce them in order to
-create a smoother sequence of frames.\
+create a smoother sequence of frames.
 
-The output should be a grayscale image.\
+The output should be a grayscale image.
 
-**Report:**\
+**Report:**
 - Input: **mc01.png** (I_0) and **mc02.png** (I_1). Output:
-**ps4-5-b-1.png**\
+**ps4-5-b-1.png**
 - Input: **mc02.png** (I_1) and **mc03.png** (I_2). Output:
-**ps4-5-b-2.png**\
+**ps4-5-b-2.png**
 
 # Challenge Problem (Extra Credit) - \[10 Points\]
 
-Note: this problem is extra credit for both the CS 4476 undergraduate section and the graduate CS 6476 section.
+<!-- Note: this problem is extra credit for both the CS 4476 undergraduate section and the graduate CS 6476 section. -->
 
 ![image](Figures/6_challenge.png)
 
@@ -401,9 +401,9 @@ If you don't want to use your own rule-based classifier, consider using
 the
 [sklearn.DecisionTreeClassifier()](https://scikit-learn.org/stable/modules/generated/sklearn.tree.DecisionTreeClassifier.html)
 from Scikit-Learn, but don't spend too much time on this. This is not a
-machine learning question!\
+machine learning question!
 
-Note: Apple computers might face an issue running cv2.VideoCapture(video_file). It might not work with .avi file, the solution is to transcode them to .m4v files and then proceed.\
+Note: Apple computers might face an issue running cv2.VideoCapture(video_file). It might not work with .avi file, the solution is to transcode them to .m4v files and then proceed.
 
 \- Data:
 
