@@ -322,8 +322,10 @@ consistent. You will assume the initial flow is the same as the
 resulting flow. We can generate a third image I_t where t in (0, 1)
 which will contain a pixel value for the motion vector in question:
 
-I_t(x_0+t*u_0) = (1-t)I_0(x_0) + t*I_1(x_0+u_0)
-I_t(x_0) = I_0(x_0 - t*u_0)
+<!-- I_t(x_0+t*u_0) = (1-t)I_0(x_0) + t*I_1(x_0+u_0)
+I_t(x_0) = I_0(x_0 - t*u_0) -->
+
+![image](Figures/5_equation.png)
 
 ##
 
