@@ -153,7 +153,7 @@ right direction.\
 
 -   gradient_y(image)
 
--   optic_flow_lk()
+-   optic_flow_lk(img_a, img_b, k_size, k_type, sigma)
 
 ##
 
@@ -296,7 +296,7 @@ to get better results with this method.
 
 **Code:**
 
--   hierarchical_lk()
+-   hierarchical_lk(img_a, img_b, levels, k_size, k_type, sigma, interpolation, border_mode)
 
 ##
 
