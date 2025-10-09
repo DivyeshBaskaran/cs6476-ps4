@@ -358,7 +358,7 @@ The output should be a grayscale image.
 - Input: **mc02.png** (I_1) and **mc03.png** (I_2). Output:
 **ps4-5-b-2.png**
 
-# Challenge Problem (Extra Credit) - \[10 Points\]
+# Challenge Problem (Extra Credit) - \[20 Points\]
 
 <!-- Note: this problem is extra credit for both the CS 4476 undergraduate section and the graduate CS 6476 section. -->
 
