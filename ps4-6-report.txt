@@ -1,0 +1,8 @@
+person01_running_d2_uncomp.avi: predicted=1 (Running), true=Running, motion_speed=3.00 px/frame, correct
+person08_running_d4_uncomp.avi: predicted=1 (Running), true=Running, motion_speed=3.27 px/frame, correct
+person04_walking_d4_uncomp.avi: predicted=2 (Walking), true=Walking, motion_speed=1.29 px/frame, correct
+person06_walking_d1_uncomp.avi: predicted=2 (Walking), true=Walking, motion_speed=1.91 px/frame, correct
+person14_handclapping_d3_uncomp.avi: predicted=3 (Clapping), true=Clapping, motion_speed=0.68 px/frame, correct
+person10_handclapping_d4_uncomp.avi: predicted=3 (Clapping), true=Clapping, motion_speed=0.48 px/frame, correct
+
+6/6 correct

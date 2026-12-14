@@ -73,7 +73,7 @@ def gradient_x(image):
                      from cv2.Sobel.
     """
 
-    raise NotImplementedError
+    return cv2.Sobel(image, cv2.CV_64F, 1, 0, ksize=3, scale=1. / 8.)
 
 
 def gradient_y(image):
@@ -91,7 +91,7 @@ def gradient_y(image):
                      Output from cv2.Sobel.
     """
 
-    raise NotImplementedError
+    return cv2.Sobel(image, cv2.CV_64F, 0, 1, ksize=3, scale=1. / 8.)
 
 
 def optic_flow_lk(img_a, img_b, k_size, k_type, sigma=1):
@@ -133,7 +133,34 @@ def optic_flow_lk(img_a, img_b, k_size, k_type, sigma=1):
                              Y-axis, same size and type as U.
     """
 
-    raise NotImplementedError
+    def _window_kernel():
+        if k_type == 'gaussian':
+            k_1d = cv2.getGaussianKernel(k_size, sigma)
+            return k_1d @ k_1d.T
+        return np.ones((k_size, k_size), dtype=np.float64) / float(k_size ** 2)
+
+    i_x = gradient_x(img_a)
+    i_y = gradient_y(img_a)
+    i_t = img_b.astype(np.float64) - img_a.astype(np.float64)
+
+    window = _window_kernel()
+
+    s_xx = cv2.filter2D(i_x * i_x, -1, window)
+    s_yy = cv2.filter2D(i_y * i_y, -1, window)
+    s_xy = cv2.filter2D(i_x * i_y, -1, window)
+    s_xt = cv2.filter2D(i_x * i_t, -1, window)
+    s_yt = cv2.filter2D(i_y * i_t, -1, window)
+
+    ridge = max(1e-3 * (s_xx + s_yy).max(), 1e-12)
+    s_xx_reg = s_xx + ridge
+    s_yy_reg = s_yy + ridge
+
+    determinant = s_xx_reg * s_yy_reg - s_xy * s_xy
+
+    u = (-s_yy_reg * s_xt + s_xy * s_yt) / determinant
+    v = (s_xy * s_xt - s_xx_reg * s_yt) / determinant
+
+    return u, v
 
 
 def reduce_image(image):
@@ -161,7 +188,12 @@ def reduce_image(image):
                      input image.
     """
 
-    raise NotImplementedError
+    binomial_1d = np.array([[1., 4., 6., 4., 1.]]) / 16.
+    binomial_2d = binomial_1d.T @ binomial_1d
+
+    smoothed = cv2.filter2D(image, -1, binomial_2d, borderType=cv2.BORDER_REFLECT101)
+
+    return smoothed[::2, ::2]
 
 
 def gaussian_pyramid(image, levels):
@@ -186,7 +218,11 @@ def gaussian_pyramid(image, levels):
         list: Gaussian pyramid, list of numpy.arrays.
     """
 
-    raise NotImplementedError
+    pyramid = [image.astype(np.float64)]
+    for _ in range(levels - 1):
+        pyramid.append(reduce_image(pyramid[-1]))
+
+    return pyramid
 
 
 def create_combined_img(img_list):
@@ -208,7 +244,19 @@ def create_combined_img(img_list):
                      from left to right.
     """
 
-    raise NotImplementedError
+    total_rows = img_list[0].shape[0]
+    total_cols = sum(img.shape[1] for img in img_list)
+
+    img_out = np.zeros((total_rows, total_cols), dtype=np.float64)
+
+    col_offset = 0
+    for img in img_list:
+        scaled = normalize_and_scale(img)
+        rows, cols = scaled.shape
+        img_out[:rows, col_offset:col_offset + cols] = scaled
+        col_offset += cols
+
+    return img_out
 
 
 def expand_image(image):
@@ -232,7 +280,14 @@ def expand_image(image):
                      width.
     """
 
-    raise NotImplementedError
+    rows, cols = image.shape
+    upsampled = np.zeros((rows * 2, cols * 2), dtype=np.float64)
+    upsampled[::2, ::2] = image
+
+    binomial_1d = np.array([[1., 4., 6., 4., 1.]]) / 8.
+    binomial_2d = binomial_1d.T @ binomial_1d
+
+    return cv2.filter2D(upsampled, -1, binomial_2d, borderType=cv2.BORDER_REFLECT101)
 
 
 def laplacian_pyramid(g_pyr):
@@ -247,7 +302,15 @@ def laplacian_pyramid(g_pyr):
         list: Laplacian pyramid, with l_pyr[-1] = g_pyr[-1].
     """
 
-    raise NotImplementedError
+    l_pyr = []
+    for level in range(len(g_pyr) - 1):
+        expanded = expand_image(g_pyr[level + 1])
+        rows, cols = g_pyr[level].shape
+        l_pyr.append(g_pyr[level] - expanded[:rows, :cols])
+
+    l_pyr.append(g_pyr[-1])
+
+    return l_pyr
 
 
 def warp(image, U, V, interpolation, border_mode):
@@ -274,7 +337,14 @@ def warp(image, U, V, interpolation, border_mode):
                      warped[y, x] = image[y + V[y, x], x + U[y, x]]
     """
 
-    raise NotImplementedError
+    rows, cols = image.shape
+    x_coords, y_coords = np.meshgrid(np.arange(cols), np.arange(rows))
+
+    map_x = (x_coords + U).astype(np.float32)
+    map_y = (y_coords + V).astype(np.float32)
+
+    return cv2.remap(image, map_x, map_y, interpolation=interpolation,
+                      borderMode=border_mode)
 
 
 def hierarchical_lk(img_a, img_b, levels, k_size, k_type, sigma, interpolation,
@@ -305,7 +375,32 @@ def hierarchical_lk(img_a, img_b, levels, k_size, k_type, sigma, interpolation,
                              same size and type as U.
     """
 
-    raise NotImplementedError
+    def _fit_to(array, shape):
+        rows, cols = shape
+        fitted = np.zeros(shape, dtype=np.float64)
+        r = min(rows, array.shape[0])
+        c = min(cols, array.shape[1])
+        fitted[:r, :c] = array[:r, :c]
+        return fitted
+
+    pyr_a = gaussian_pyramid(img_a, levels)
+    pyr_b = gaussian_pyramid(img_b, levels)
+
+    u = np.zeros(pyr_a[-1].shape, dtype=np.float64)
+    v = np.zeros(pyr_a[-1].shape, dtype=np.float64)
+
+    for level in range(levels - 1, -1, -1):
+        warped_b = warp(pyr_b[level], u, v, interpolation, border_mode)
+        du, dv = optic_flow_lk(pyr_a[level], warped_b, k_size, k_type, sigma)
+        u = u + du
+        v = v + dv
+
+        if level > 0:
+            next_shape = pyr_a[level - 1].shape
+            u = _fit_to(expand_image(u) * 2.0, next_shape)
+            v = _fit_to(expand_image(v) * 2.0, next_shape)
+
+    return u, v
 
 def classify_video(images):
     """Classifies a set of frames as either
@@ -318,4 +413,49 @@ def classify_video(images):
         int:  Class of video
     """
 
-    raise NotImplementedError
+    k_size = 15
+    frame_gap = 2
+    max_samples = 20
+
+    n_frames = len(images)
+    n_samples = min(max_samples, (n_frames - 1) // frame_gap)
+    sample_starts = np.linspace(0, n_frames - 1 - frame_gap,
+                                n_samples).astype(int)
+
+    centroids = []
+    sampled_indices = []
+
+    for start in sample_starts:
+        img_a = images[start]
+        img_b = images[start + frame_gap]
+
+        u, v = optic_flow_lk(img_a, img_b, k_size, 'uniform')
+        magnitude = np.sqrt(u ** 2 + v ** 2)
+
+        threshold = max(magnitude.mean() * 2.0, 0.1)
+        moving = magnitude > threshold
+        if moving.sum() < 20:
+            continue
+
+        ys, xs = np.nonzero(moving)
+        weights = magnitude[moving]
+        centroids.append((np.average(xs, weights=weights),
+                          np.average(ys, weights=weights)))
+        sampled_indices.append(start)
+
+    if len(centroids) < 2:
+        return 2
+
+    centroids = np.array(centroids)
+    sampled_indices = np.array(sampled_indices)
+
+    step_distance = np.abs(np.diff(centroids[:, 0]))
+    step_frames = np.diff(sampled_indices)
+    speed = step_distance.sum() / step_frames.sum()
+
+    if speed < 1.0:
+        return 3
+    elif speed < 2.4:
+        return 2
+    else:
+        return 1
